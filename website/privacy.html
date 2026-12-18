@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Privacy Policy - SaveMate All Video Downloader</title>
+    
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="Official Privacy Policy and Terms of Service statement for SaveMate Video Downloader on Android. Learn about our local data storage policies.">
+    <meta name="robots" content="noindex, follow">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="dark-theme subpage-body">
+    <!-- Header -->
+    <header class="main-header" id="app-header">
+        <div class="container header-container">
+            <a href="index.html" class="logo-area" id="nav-logo">
+                <img src="logo.png" alt="SaveMate Logo" class="logo-img">
+                <span class="logo-text">Save<span>Mate</span></span>
+            </a>
+            
+            <nav class="desktop-nav">
+                <a href="index.html">Home</a>
+                <a href="index.html#features">Features</a>
+                <a href="index.html#guide">How to Use</a>
+                <a href="index.html#faq">FAQs</a>
+                <a href="privacy.html" class="active">Privacy Policy</a>
+            </nav>
+            
+            <div class="header-actions">
+                <button class="theme-toggle-btn" id="theme-toggle" aria-label="Toggle theme">
+                    <span class="icon-sun">☀️</span>
+                    <span class="icon-moon">🌙</span>
+                </button>
+                <a href="index.html#download" class="btn-download-nav">Download APK</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Policy Content Section -->
+    <main class="policy-main-content">
+        <div class="container policy-container">
+            <div class="policy-card">
+                <h1>Privacy Policy</h1>
+                <p class="last-updated">Last Updated: July 2, 2026</p>
+                
+                <p class="lead-text">
+                    This Privacy Policy describes how <strong>SaveMate All Video Downloader</strong> ("we", "our", or "the App") handles user information and device data. We are fully committed to protecting your privacy and security.
+                </p>
+
+                <hr class="policy-divider">
+
+                <section id="data-collection">
+                    <h2>1. Data Collection & Sharing</h2>
+                    <p>
+                        <strong>We do not collect, upload, track, or share any personal data.</strong> SaveMate operates purely as a local utility application.
+                    </p>
+                    <ul>
+                        <li><strong>No Personal Credentials:</strong> The App does not require account creation, registration, email logins, or phone numbers.</li>
+                        <li><strong>No Tracking:</strong> We do not track your browsing histories, social media usage profiles, download content patterns, or search queries.</li>
+                        <li><strong>Zero Remote Uploads:</strong> All downloaded video records, file logs, and platform settings are stored entirely on your local device cache and database.</li>
+                    </ul>
+                </section>
+
+                <section id="permissions">
+                    <h2>2. Device Permission Usage</h2>
+                    <p>
+                        To perform its core video download and gallery features, the App adaptively requests standard Android system permissions. Here is what we request and why:
+                    </p>
+                    <div class="table-responsive">
+                        <table class="policy-table">
+                            <thead>
+                                <tr>
+                                    <th>Permission</th>
+                                    <th>Target SDK Scope</th>
+                                    <th>Purpose and Usage</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><code>READ_MEDIA_VIDEO</code></td>
+                                    <td>Android 13+ (API 33+)</td>
+                                    <td>Allows the App to display downloaded video files inside our custom two-column grid gallery and play them in the custom fullscreen player.</td>
+                                </tr>
+                                <tr>
+                                    <td><code>READ_EXTERNAL_STORAGE</code></td>
+                                    <td>Android 11-12 (API 30-32)</td>
+                                    <td>Allows reading downloaded media files from the public downloads folder on older Android operating systems.</td>
+                                </tr>
+                                <tr>
+                                    <td><code>WRITE_EXTERNAL_STORAGE</code></td>
+                                    <td>Android 10 & below (API 29-)</td>
+                                    <td>Allows saving downloaded video files to the public <code>/Download/SaveMate/</code> directory on legacy systems. Excluded on Android 11+ to respect modern scoped storage rules.</td>
+                                </tr>
+                                <tr>
+                                    <td><code>POST_NOTIFICATIONS</code></td>
+                                    <td>Android 13+ (API 33+)</td>
+                                    <td>Required to post notifications about active download speed progress, success notices, and failures.</td>
+                                </tr>
+                                <tr>
+                                    <td><code>INTERNET</code></td>
+                                    <td>All Versions</td>
+                                    <td>Allows the App to resolve, fetch, and download media files from the public video hosting endpoints of supported platforms.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <section id="local-storage">
+                    <h2>3. Local SQLite Room Database & File Cache</h2>
+                    <p>
+                        All app states, history entries, and cached files are stored locally on your device:
+                    </p>
+                    <ul>
+                        <li><strong>SQLite database:</strong> Keeps track of active download progress, sizes, dates, and filenames. This data remains completely inside your phone's secure sandboxed app environment.</li>
+                        <li><strong>Cache:</strong> Used to temporarily store images and media components. You can clear the cache at any time directly through SaveMate's Settings screen.</li>
+                    </ul>
+                </section>
+
+                <section id="disclaimer">
+                    <h2>4. Compliance & Intellectual Property Disclaimer</h2>
+                    <p>
+                        SaveMate is an independent mobile utility app developed to download public media contents.
+                    </p>
+                    <ul>
+                        <li><strong>No Affiliation:</strong> SaveMate is not affiliated with, endorsed by, or partnered with TikTok, Instagram, Facebook, Pinterest, or any other social platform.</li>
+                        <li><strong>User Responsibility:</strong> Users are solely responsible for respecting copyrights, intellectual property rights, and terms of service of respective media creators and platforms. Do not download, redistribute, or reuse copyrighted content without proper owner authorizations.</li>
+                    </ul>
+                </section>
+
+                <section id="contact">
+                    <h2>5. Contact Information</h2>
+                    <p>
+                        If you have any questions or feedback regarding this Privacy Policy, please contact our support team at:
+                    </p>
+                    <p class="contact-email">
+                        📩 <a href="mailto:savemate@devwithguru.site">savemate@devwithguru.site</a>
+                    </p>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="container footer-container">
+            <div class="footer-brand">
+                <a href="index.html" class="logo-area">
+                    <img src="logo.png" alt="SaveMate Logo" class="logo-img">
+                    <span class="logo-text">Save<span>Mate</span></span>
+                </a>
+                <p class="brand-tagline">Premium video downloader & gallery for Android utility enthusiasts.</p>
+            </div>
+            
+            <div class="footer-links-group">
+                <div class="footer-col">
+                    <h4>Navigation</h4>
+                    <a href="index.html">Home</a>
+                    <a href="index.html#features">Features</a>
+                    <a href="index.html#screenshots">Screenshots</a>
+                    <a href="index.html#faq">FAQs</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Legal & Policy</h4>
+                    <a href="privacy.html">Privacy Policy</a>
+                    <a href="privacy.html#permissions">Permission Usage</a>
+                    <a href="privacy.html#disclaimer">Disclaimer</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Contact Support</h4>
+                    <a href="mailto:savemate@devwithguru.site">savemate@devwithguru.site</a>
+                </div>
+            </div>
+        </div>
+        <div class="container footer-bottom">
+            <p>&copy; 2026 SaveMate. Developed with Guru. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Script -->
+    <script src="script.js"></script>
+</body>
+</html>

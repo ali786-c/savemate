@@ -1,0 +1,173 @@
+Developer Blueprint: Building a Facebook Video Downloader From Scratch
+This guide is a step-by-step blueprint. You can use it in the future to implement a Facebook video downloader in any new Android app, website, or backend service.
+
+Step 1: Core API & Credentials
+To fetch streaming URLs for Facebook, you call a secure third-party decryption API.
+
+1. API Endpoint Details
+Post URL: https://api.zm.io.vn/v1/social/autolink
+HTTP Method: POST
+Custom Headers Required:
+http
+
+Content-Type: application/json
+token: eyJ0eXAiOiJKd1QiLCJhbGciOiI1NiJ9.eyJxxx (JWT Token)
+Origin: https://j2download.com
+Referer: https://j2download.com/
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36
+Step 2: Request Encryption Protocol (JavaScript / CryptoJS)
+The target Facebook URL must be encrypted before posting to the API. Below is the exact JavaScript code you can run on a website, a Node.js backend, or inside a headless Android WebView.
+
+JavaScript Encryption Script
+javascript
+
+// 1. Decrypt the Master Key
+// MASTER_KEY_SECRET = "manhg-api"
+// ENCRYPTED_SECRET = "VTJGc2RHVmtYMTh3VmZvVHFUcEFRd0FudTlXQjlvc0lNU25sZEloWWc2ck12RkpraHBUNmVVTTlZcWdwVHJrNDFtazhjYWxoWXZLeWhHRjBuMjZJRFhObXRYcUk4TWpzWHRzcTBubkFRTFJPcnNCdUxudTRNenU2M21wSnNHeXc="
+const rawSecret = "VTJGc2RHVmtYMTh3VmZvVHFUcEFRd0FudTlXQjlvc0lNU25sZEloWWc2ck12RkpraHBUNmVVTTlZcWdwVHJrNDFtazhjYWxoWXZLeWhHRjBuMjZJRFhObXRYcUk4TWpzWHRzcTBubkFRTFJPcnNCdUxudTRNenU2M21wSnNHeXc=";
+const secretKeyBytes = CryptoJS.AES.decrypt(rawSecret, "manhg-api");
+const aesKeyString = secretKeyBytes.toString(CryptoJS.enc.Utf8); // Decrypted Key
+// 2. Encryption Function (AES-CBC + PKCS7)
+function encryptTargetUrl(facebookVideoUrl) {
+    const key = CryptoJS.enc.Hex.parse(aesKeyString);
+    const iv = CryptoJS.lib.WordArray.random(16); // Random 16-byte IV
+    
+    const payload = JSON.stringify({
+        url: facebookVideoUrl,
+        unlock: true
+    });
+    const encrypted = CryptoJS.AES.encrypt(payload, key, {
+        iv: iv,
+        mode: CryptoJS.mode.CBC,
+        padding: CryptoJS.pad.Pkcs7
+    });
+    // Returns the packet expected by the autolink API
+    return {
+        iv: iv.toString(CryptoJS.enc.Hex),
+        k: generateRandomString(11) + "8QXBNv5pHbzFt5QC",
+        r: "BRTsfMmf3CuN",
+        encryptedData: encrypted.toString()
+    };
+}
+function generateRandomString(length) {
+    const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
+    let result = '';
+    for (let i = 0; i < length; i++) {
+        result += chars.charAt(Math.floor(Math.random() * chars.length));
+    }
+    return result;
+}
+JSON Request Payload Schema
+After running encryptTargetUrl(url), the POST request body sent to the API must have this layout:
+
+json
+
+{
+  "data": {
+    "iv": "6f2e811acb3d5fa...",
+    "k": "abc123xyz788QXBNv5pHbzFt5QC",
+    "r": "BRTsfMmf3CuN",
+    "encryptedData": "U2FsdGVkX19..."
+  }
+}
+Step 3: API Response Structure (JSON)
+If the decryption handshake is successful, the API returns a JSON response containing streaming assets:
+
+json
+
+{
+  "error": false,
+  "source": "facebook",
+  "title": "Cool Facebook Video Title",
+  "thumbnail": "https://scontent.xx.fbcdn.net/...",
+  "duration": "120.4",
+  "medias": [
+    {
+      "url": "https://video.xx.fbcdn.net/...sd_stream_link...",
+      "type": "video",
+      "quality": "SD",
+      "extension": "mp4"
+    },
+    {
+      "url": "https://video.xx.fbcdn.net/...hd_stream_link...",
+      "type": "video",
+      "quality": "HD",
+      "extension": "mp4"
+    }
+  ]
+}
+Step 4: Web Scraper Fallback Blueprint (Local Scraper)
+If the server API fails or goes offline, you can download Facebook videos locally by scraping HTML elements.
+
+1. Scraper HTTP POST Request
+URL: https://fdown.net/download.php
+Method: POST
+Form Body Data:
+Name: URLz
+Value: https://www.facebook.com/video.php?v=<VIDEO_ID_OR_URL>
+User-Agent: Use a standard desktop browser User Agent header.
+2. Scraping Logic (Kotlin / Java regex code)
+Read the HTTP response string and parse the SD/HD stream anchors using this regex method:
+
+kotlin
+
+fun extractFdownLink(htmlResponse: String, isHd: Boolean): String? {
+    val searchTag = if (isHd) "id=\"hdlink\"" else "id=\"sdlink\""
+    val startIdx = htmlResponse.indexOf(searchTag)
+    if (startIdx != -1) {
+        // Snip the HTML string to focus on the anchor element
+        val section = htmlResponse.substring(startIdx + searchTag.length)
+        val endAnchorIdx = section.indexOf("download=")
+        if (endAnchorIdx != -1) {
+            val anchorString = section.substring(0, endAnchorIdx)
+            
+            // Extract the URL from href="..."
+            val pattern = Pattern.compile("href=\"(.*?)\"")
+            val matcher = pattern.matcher(anchorString)
+            if (matcher.find()) {
+                // Return cleaned direct streaming URL
+                return matcher.group(1)?.replace("&amp;", "&")
+            }
+        }
+    }
+    return null
+}
+Step 5: Android Client Implementation Guide
+To implement this on Android:
+
+1. Required Gradle Dependencies
+Add networking and image rendering packages:
+
+groovy
+
+implementation 'com.squareup.okhttp3:okhttp:4.9.3'
+implementation 'com.google.code.gson:gson:2.9.0'
+implementation 'com.github.bumptech.glide:glide:4.12.0'
+2. Assets Folder Configuration
+Create app/src/main/assets/crypto-js.min.js and copy the CryptoJS library code inside it. This is used by the headless WebView to perform standard cryptographic functions.
+
+3. Permissions Config (AndroidManifest.xml)
+Make sure you declare internet and storage permissions:
+
+xml
+
+<uses-permission android:name="android.permission.INTERNET" />
+<uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
+<uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+4. Background Downloading File Saver
+Use Android's built-in DownloadManager to save the MP4 stream link to the public movies directory:
+
+kotlin
+
+fun startDownload(context: Context, videoUrl: String, title: String) {
+    val request = DownloadManager.Request(Uri.parse(videoUrl)).apply {
+        setAllowedNetworkTypes(DownloadManager.Request.NETWORK_WIFI or DownloadManager.Request.NETWORK_MOBILE)
+        setAllowedOverRoaming(false)
+        setTitle(title)
+        setDescription("Downloading Video...")
+        setNotificationVisibility(DownloadManager.Request.VISIBILITY_VISIBLE_NOTIFY_COMPLETED)
+        setDestinationInExternalPublicDir(Environment.DIRECTORY_MOVIES, "MyDownloads/$title.mp4")
+    }
+    val manager = context.getSystemService(Context.DOWNLOAD_SERVICE) as DownloadManager
+    manager.enqueue(request)
+}

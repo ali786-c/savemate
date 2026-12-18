@@ -1,0 +1,108 @@
+Developer Blueprint: Building a TikTok Video Downloader From Scratch
+This document provides a step-by-step developer blueprint to build a TikTok video downloader from scratch.
+
+The application implements two main pipelines: TikWM API (for downloading unwatermarked and HD videos) and the Decryption Web Service.
+
+Pipeline 1: TikWM API (Direct Unwatermarked & HD Path)
+This is the primary local fallback pathway. It calls the public tikwm.com service to resolve TikTok videos and scrape direct MP4 streams without watermarks.
+
+1. API Endpoint Details
+Base URL: https://www.tikwm.com/api/
+HTTP Method: POST or GET
+Body Form Parameters:
+url: The target TikTok share link (e.g., https://vm.tiktok.com/ZMsY.../ or https://www.tiktok.com/@user/video/12345).
+hd: 1 (Request High-Definition streaming links).
+2. cURL Request Blueprint
+bash
+
+curl -X POST "https://www.tikwm.com/api/" \
+     -H "Content-Type: application/x-www-form-urlencoded" \
+     --data-urlencode "url=https://www.tiktok.com/@khaby.lame/video/6951234567" \
+     --data-urlencode "hd=1"
+3. API Response JSON Structure
+If successful, the endpoint returns details containing unwatermarked streams:
+
+json
+
+{
+  "code": 0,
+  "msg": "success",
+  "processed_time": 0.45,
+  "data": {
+    "id": "6951234567",
+    "title": "Funny Video reaction #learnfromkhaby",
+    "cover": "https://p16-sign-sg.tiktokcdn.com/...",
+    "play": "https://www.tikwm.com/video/media/play/6951234567.mp4",
+    "hdplay": "https://www.tikwm.com/video/media/hdplay/6951234567.mp4",
+    "music": "https://sf16-ies-music.tiktokcdn.com/..."
+  }
+}
+4. Key Response Fields:
+data.play: Direct streaming link for the standard unwatermarked MP4 video.
+data.hdplay: Direct streaming link for the high-definition (HD) unwatermarked MP4 video.
+data.music: MP3 link to download the video's audio track.
+data.cover: Thumbnail image.
+Pipeline 2: Decryption Web Service (JetApi Path)
+This is the same autolink web service detailed in the Facebook guide.
+
+POST URL: https://api.zm.io.vn/v1/social/autolink
+Handshake Payload: Encrypted packet containing the TikTok URL {url: tiktokUrl, unlock: true}.
+Response: JSON payload containing medias where type is "video" (mp4 stream URL) or "image" (jpg link for image-slide posts).
+Step 3: Complete Kotlin Core Implementation (TikWM)
+Below is the complete client code to fetch unwatermarked TikTok video streams:
+
+kotlin
+
+import okhttp3.FormBody
+import okhttp3.OkHttpClient
+import okhttp3.Request
+import org.json.JSONObject
+import java.io.IOException
+object TikTokDownloader {
+    private const val TIKWM_API_URL = "https://www.tikwm.com/api/"
+    interface Callback {
+        fun onSuccess(videoUrl: String, hdVideoUrl: String, title: String, coverUrl: String)
+        fun onError(errorMsg: String)
+    }
+    fun fetchVideoStreams(tiktokUrl: String, callback: Callback) {
+        val client = OkHttpClient()
+        // 1. Construct form body
+        val formBody = FormBody.Builder()
+            .add("url", tiktokUrl)
+            .add("hd", "1")
+            .build()
+        // 2. Build HTTP request
+        val request = Request.Builder()
+            .url(TIKWM_API_URL)
+            .post(formBody)
+            .addHeader("Content-Type", "application/x-www-form-urlencoded")
+            .build()
+        // 3. Enqueue network task
+        client.newCall(request).enqueue(object : okhttp3.Callback {
+            override fun onFailure(call: okhttp3.Call, e: IOException) {
+                callback.onError(e.message ?: "Network Request Failed")
+            }
+            override fun onResponse(call: okhttp3.Call, response: okhttp3.Response) {
+                try {
+                    val responseBody = response.body?.string() ?: ""
+                    val jsonResponse = JSONObject(responseBody)
+                    val msg = jsonResponse.optString("msg", "fail")
+                    
+                    if (msg == "success") {
+                        val data = jsonResponse.getJSONObject("data")
+                        val playUrl = data.optString("play", "")
+                        val hdPlayUrl = data.optString("hdplay", "")
+                        val title = data.optString("title", "tiktok_video")
+                        val cover = data.optString("cover", "")
+                        
+                        callback.onSuccess(playUrl, hdPlayUrl, title, cover)
+                    } else {
+                        callback.onError(msg)
+                    }
+                } catch (e: Exception) {
+                    callback.onError(e.message ?: "Failed to parse API response")
+                }
+            }
+        })
+    }
+}

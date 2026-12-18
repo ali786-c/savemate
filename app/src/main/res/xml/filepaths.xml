@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths>
+    <!-- Expose Environment.DIRECTORY_DOWNLOADS -->
+    <external-public-path name="downloads" path="Download/" />
+    <!-- Just in case it's mapped differently on some devices -->
+    <external-path name="external_files" path="Download/" />
+</paths>

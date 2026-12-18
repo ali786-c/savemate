@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SaveMate - Premium Video Downloader | TikTok, Instagram, Facebook, Pinterest</title>
+    
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="Download high-quality videos from TikTok, Instagram, Facebook, and Pinterest instantly with SaveMate. No registration required, one-tap downloads, and premium offline player.">
+    <meta name="keywords" content="video downloader, tiktok video downloader, instagram downloader, facebook video download, pinterest downloader, apk downloader, local video player">
+    <meta name="author" content="SaveMate Team">
+    
+    <!-- Open Graph for Social Sharing -->
+    <meta property="og:title" content="SaveMate - Premium Video Downloader">
+    <meta property="og:description" content="Download high-quality videos from TikTok, Instagram, Facebook, and Pinterest instantly. Simple, fast, and secure.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://com.devwithguru.savemate">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- External Stylesheet -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="dark-theme">
+    <!-- Navigation Header -->
+    <header class="main-header" id="app-header">
+        <div class="container header-container">
+            <a href="index.html" class="logo-area" id="nav-logo">
+                <img src="logo.png" alt="SaveMate Logo" class="logo-img">
+                <span class="logo-text">Save<span>Mate</span></span>
+            </a>
+            
+            <nav class="desktop-nav" id="main-nav">
+                <a href="#features">Features</a>
+                <a href="#screenshots">Screenshots</a>
+                <a href="#guide">How to Use</a>
+                <a href="#faq">FAQs</a>
+                <a href="privacy.html" class="nav-secondary">Privacy Policy</a>
+            </nav>
+            
+            <div class="header-actions">
+                <!-- Theme Toggle Switch -->
+                <button class="theme-toggle-btn" id="theme-toggle" aria-label="Toggle theme">
+                    <span class="icon-sun">☀️</span>
+                    <span class="icon-moon">🌙</span>
+                </button>
+                <a href="#download" class="btn-download-nav">Download APK</a>
+                
+                <!-- Mobile Menu Button -->
+                <button class="mobile-menu-toggle" id="menu-toggle" aria-label="Toggle menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Mobile Dropdown Navigation -->
+        <div class="mobile-nav-menu" id="mobile-menu">
+            <a href="#features" class="mobile-link">Features</a>
+            <a href="#screenshots" class="mobile-link">Screenshots</a>
+            <a href="#guide" class="mobile-link">How to Use</a>
+            <a href="#faq" class="mobile-link">FAQs</a>
+            <a href="privacy.html" class="mobile-link">Privacy Policy</a>
+            <a href="#download" class="btn-download-mobile">Download APK</a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero-section" id="home">
+        <div class="container hero-container">
+            <div class="hero-text-content">
+                <div class="tag-premium">✨ Premium Mobile Utility</div>
+                <h1 class="hero-title">Download Videos In <span class="gradient-text">One Tap</span></h1>
+                <p class="hero-description">
+                    SaveMate is a modern, lightweight, and ultra-fast media downloader for Android. Save high-definition videos from TikTok, Instagram, Facebook, and Pinterest straight to your device. Completely ad-free interface, offline playing, and smart clipboard pasting.
+                </p>
+                
+                <!-- Call to Action Buttons -->
+                <div class="hero-cta-group">
+                    <a href="#download" class="btn-primary" id="hero-btn-primary">
+                        <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+                        Get Free APK
+                    </a>
+                    <a href="https://play.google.com" class="btn-secondary" target="_blank" rel="noopener" id="hero-btn-store">
+                        <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37zM17.5 6.5h.01"/></svg>
+                        Google Play Store
+                    </a>
+                </div>
+                
+                <!-- App Platform Compatibility Info -->
+                <div class="hero-platforms-bar">
+                    <span class="platform-label">Supported Platforms:</span>
+                    <div class="platform-icons-row">
+                        <div class="platform-badge" title="Instagram">
+                            <span class="badge-dot dot-insta"></span> Instagram
+                        </div>
+                        <div class="platform-badge" title="Facebook">
+                            <span class="badge-dot dot-fb"></span> Facebook
+                        </div>
+                        <div class="platform-badge" title="TikTok">
+                            <span class="badge-dot dot-tiktok"></span> TikTok
+                        </div>
+                        <div class="platform-badge" title="Pinterest">
+                            <span class="badge-dot dot-pinterest"></span> Pinterest
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="hero-visual-content">
+                <!-- Glowing Aura Behind Mockup -->
+                <div class="glowing-orb"></div>
+                <!-- Dual Phone Mockup Layout -->
+                <div class="mockup-container">
+                    <div class="phone-mockup primary-mockup">
+                        <div class="phone-notch"></div>
+                        <div class="phone-screen-wrapper">
+                            <img src="screenshots/3dark.jpeg" alt="SaveMate App Dark Mode" style="width: 100%; height: 100%; object-fit: cover;">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Screenshots Gallery Section -->
+    <section class="screenshots-section" id="screenshots">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-subtitle">Visual Interface</span>
+                <h2 class="section-title">App Screenshots</h2>
+                <p class="section-desc">Take a visual tour of SaveMate's clean, premium design, dark & light mode systems, and advanced downloading features.</p>
+            </div>
+            
+            <div class="screenshots-slider-wrapper">
+                <div class="screenshots-row-scroll">
+                    <div class="screenshot-item">
+                        <img src="screenshots/3dark.jpeg" alt="SaveMate Home Dark Mode">
+                        <div class="screenshot-caption">Home (Dark Mode)</div>
+                    </div>
+                    <div class="screenshot-item">
+                        <img src="screenshots/2light.jpeg" alt="SaveMate Home Light Mode">
+                        <div class="screenshot-caption">Home (Light Mode)</div>
+                    </div>
+                    <div class="screenshot-item">
+                        <img src="screenshots/4.jpeg" alt="Video Found Popup sheet">
+                        <div class="screenshot-caption">Video Found sheet</div>
+                    </div>
+                    <div class="screenshot-item">
+                        <img src="screenshots/6.jpeg" alt="Downloading Progress">
+                        <div class="screenshot-caption">Completed Downloads Grid</div>
+                    </div>
+                    <div class="screenshot-item">
+                        <img src="screenshots/1.jpeg" alt="Settings Screen Options">
+                        <div class="screenshot-caption">Settings Options</div>
+                    </div>
+                    <div class="screenshot-item">
+                        <img src="screenshots/7.jpeg" alt="Play and Share Video Info">
+                        <div class="screenshot-caption">Video Player Details</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features-section" id="features">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-subtitle">Powerful Utility</span>
+                <h2 class="section-title">SaveMate Highlights</h2>
+                <p class="section-desc">We engineered the app to be fast, elegant, and packed with high-end premium features that elevate your offline media experience.</p>
+            </div>
+            
+            <div class="features-grid">
+                <!-- Feature 1 -->
+                <div class="feature-card">
+                    <div class="feature-icon f-icon-speed">🚀</div>
+                    <h3 class="feature-card-title">Supercharged Downloading</h3>
+                    <p class="feature-card-desc">Utilises standard multi-threaded connections to extract stream packets at maximum server speeds. Large HD video files are downloaded in seconds.</p>
+                </div>
+                <!-- Feature 2 -->
+                <div class="feature-card">
+                    <div class="feature-icon f-icon-clipboard">📋</div>
+                    <h3 class="feature-card-title">Clipboard Auto-Detect</h3>
+                    <p class="feature-card-desc">No more manual pasting! The app automatically scans the system clipboard on launch and resumes, immediately identifying valid media URLs.</p>
+                </div>
+                <!-- Feature 3 -->
+                <div class="feature-card">
+                    <div class="feature-icon f-icon-share">🔗</div>
+                    <h3 class="feature-card-title">Direct Share Sheet</h3>
+                    <p class="feature-card-desc">Integrates natively into Android's share menus. Clicking "Share to SaveMate" inside TikTok or Instagram instantly begins link analysis.</p>
+                </div>
+                <!-- Feature 4 -->
+                <div class="feature-card">
+                    <div class="feature-icon f-icon-gallery">📱</div>
+                    <h3 class="feature-card-title">Premium Grid Gallery</h3>
+                    <p class="feature-card-desc">Beautiful double-column visual layout inspired by media feeds. Completed files display custom platform tags, details, and context menus.</p>
+                </div>
+                <!-- Feature 5 -->
+                <div class="feature-card">
+                    <div class="feature-icon f-icon-player">▶</div>
+                    <h3 class="feature-card-title">Built-in HD Player</h3>
+                    <p class="feature-card-desc">Review your downloads immediately with our customized offline video player. Complete with seek gesture support and quick sharing.</p>
+                </div>
+                <!-- Feature 6 -->
+                <div class="feature-card">
+                    <div class="feature-icon f-icon-sort">🗂️</div>
+                    <h3 class="feature-card-title">Smart Library Sorting</h3>
+                    <p class="feature-card-desc">Organise your downloaded library by size, title alphabetical order, or download timestamps with a single touch, keeping your storage clean.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section class="guide-section" id="guide">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-subtitle">Simple Guide</span>
+                <h2 class="section-title">How To Download</h2>
+                <p class="section-desc">Download videos in three extremely simple steps without leaving your favourite social applications.</p>
+            </div>
+            
+            <div class="guide-steps-row">
+                <!-- Step 1 -->
+                <div class="guide-step-card">
+                    <div class="step-badge">1</div>
+                    <h4>Copy Video Link</h4>
+                    <p>Open TikTok, Instagram, Facebook, or Pinterest, and tap <strong>Copy Link</strong> or <strong>Share</strong> on the post you want to download.</p>
+                </div>
+                
+                <!-- Step 2 -->
+                <div class="guide-step-card">
+                    <div class="step-badge">2</div>
+                    <h4>Open SaveMate</h4>
+                    <p>Open the app. SaveMate will automatically detect the clipboard link, analyze the stream details, and display the options sheet.</p>
+                </div>
+                
+                <!-- Step 3 -->
+                <div class="guide-step-card">
+                    <div class="step-badge">3</div>
+                    <h4>Download & Play</h4>
+                    <p>Select your desired video quality (HD or SD) and tap <strong>Download</strong>. Play or share your downloaded videos from the local gallery!</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="faq-section" id="faq">
+        <div class="container faq-container">
+            <div class="faq-intro">
+                <span class="section-subtitle">Common Questions</span>
+                <h2 class="section-title">Frequently Asked Questions</h2>
+                <p class="section-desc">Have questions about SaveMate's capabilities, security policies, or support services? Check our quick reference list.</p>
+                <div class="faq-support-box">
+                    <p>Still need help or want to request a feature?</p>
+                    <a href="mailto:savemate@devwithguru.site" class="btn-support">Contact Support Email</a>
+                </div>
+            </div>
+            
+            <div class="faq-accordion">
+                <!-- FAQ Item 1 -->
+                <div class="faq-item">
+                    <button class="faq-trigger" aria-expanded="false">
+                        <span>Is SaveMate completely free to use?</span>
+                        <span class="faq-arrow">▼</span>
+                    </button>
+                    <div class="faq-panel">
+                        <p>Yes! SaveMate is completely free to download and use. We do not require any paid subscriptions, account registrations, or personal credentials to extract videos.</p>
+                    </div>
+                </div>
+                
+                <!-- FAQ Item 2 -->
+                <div class="faq-item">
+                    <button class="faq-trigger" aria-expanded="false">
+                        <span>Which Android versions are supported?</span>
+                        <span class="faq-arrow">▼</span>
+                    </button>
+                    <div class="faq-panel">
+                        <p>SaveMate supports all major Android platforms starting from Android 8.0 (API 26) up to the latest Android 15 and 16 releases. Permissions are adaptively requested based on your system version to avoid bugs.</p>
+                    </div>
+                </div>
+                
+                <!-- FAQ Item 3 -->
+                <div class="faq-item">
+                    <button class="faq-trigger" aria-expanded="false">
+                        <span>Where are downloaded videos saved on my phone?</span>
+                        <span class="faq-arrow">▼</span>
+                    </button>
+                    <div class="faq-panel">
+                        <p>By default, videos are saved in your phone's public downloads directory under the path <code>/Download/SaveMate/</code>. You can customize this storage folder path within the SaveMate Settings screen.</p>
+                    </div>
+                </div>
+                
+                <!-- FAQ Item 4 -->
+                <div class="faq-item">
+                    <button class="faq-trigger" aria-expanded="false">
+                        <span>Does the app store or track my downloaded links?</span>
+                        <span class="faq-arrow">▼</span>
+                    </button>
+                    <div class="faq-panel">
+                        <p>No, SaveMate values your privacy. All download logs, histories, and file collections are stored purely locally inside your device's private SQLite Room database. No data is uploaded to remote servers.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Download Banner Section -->
+    <section class="download-banner-section" id="download">
+        <div class="container banner-container">
+            <div class="banner-overlay-design"></div>
+            <div class="banner-text">
+                <h2>Get SaveMate Now</h2>
+                <p>Start downloading HD videos instantly with a secure, ad-free mobile utility app.</p>
+            </div>
+            <div class="banner-cta">
+                <a href="SaveMate_v0.0.1.apk" class="btn-banner-primary" download>
+                    <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+                    Download Direct APK (v0.0.1)
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="container footer-container">
+            <div class="footer-brand">
+                <a href="index.html" class="logo-area">
+                    <img src="logo.png" alt="SaveMate Logo" class="logo-img">
+                    <span class="logo-text">Save<span>Mate</span></span>
+                </a>
+                <p class="brand-tagline">Premium video downloader & gallery for Android utility enthusiasts.</p>
+            </div>
+            
+            <div class="footer-links-group">
+                <div class="footer-col">
+                    <h4>Navigation</h4>
+                    <a href="#features">Features</a>
+                    <a href="#screenshots">Screenshots</a>
+                    <a href="#guide">How to Use</a>
+                    <a href="#faq">FAQs</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Legal & Policy</h4>
+                    <a href="privacy.html">Privacy Policy</a>
+                    <a href="privacy.html#permissions">Permission Usage</a>
+                    <a href="privacy.html#terms">Terms of Service</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Contact Support</h4>
+                    <a href="mailto:savemate@devwithguru.site">savemate@devwithguru.site</a>
+                    <p class="support-availability">Availability: Mon - Fri, 9AM - 5PM GMT</p>
+                </div>
+            </div>
+        </div>
+        <div class="container footer-bottom">
+            <p>&copy; 2026 SaveMate. Developed with Guru. All rights reserved.</p>
+            <p class="disclaimer">Disclaimer: SaveMate is not affiliated with or endorsed by TikTok, Instagram, Facebook, or Pinterest. Users are responsible for complying with video owners' copyrights.</p>
+        </div>
+    </footer>
+
+    <!-- External Script File -->
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,99 @@
+Developer Blueprint: Building a Pinterest Video Downloader From Scratch
+This document provides a step-by-step developer implementation blueprint to build a Pinterest video and image downloader from scratch.
+
+The application implements four distinct pipelines: Native Android yt-dlp, Decryption API, Remote yt-dlp REST API, and Pure HTML metadata parsing.
+
+Pipeline 1: Native yt-dlp Wrapper (VideoDL Library)
+This is the primary local path inside the app. It uses the compiled binary of yt-dlp (a python command-line media downloader tool) embedded directly into Android.
+
+1. Gradle Setup
+You need to import the videodl-android library by yausername which wraps the native python runtime:
+
+groovy
+
+implementation 'com.github.yausername.videodl-android:library:0.2.0'
+2. Initialization & Usage
+You initialize it inside your Application class, then execute it inside a background executor thread:
+
+kotlin
+
+import com.yausername.videodl_android.VideoDL
+import com.yausername.videodl_android.mapper.VideoInfo
+import java.util.concurrent.Executors
+// 1. Initialize inside onCreate of your Application class
+VideoDL.getInstance().init(context)
+// 2. Fetch Stream Data in background
+fun getPinterestInfo(pinterestUrl: String, callback: (VideoInfo?) -> Unit) {
+    Executors.newSingleThreadExecutor().submit {
+        try {
+            val streamInfo = VideoDL.getInstance().getInfo(pinterestUrl)
+            callback(streamInfo)
+        } catch (e: Throwable) {
+            e.printStackTrace()
+            callback(null) // Trigger Fallback
+        }
+    }
+}
+Pipeline 2: Decryption Web Service (JetApi Path)
+This is the same autolink web service detailed in the Facebook guide.
+
+POST URL: https://api.zm.io.vn/v1/social/autolink
+Handshake Payload: Encrypted packet containing the Pinterest URL {url: pinterestUrl, unlock: true}.
+Response: JSON payload containing medias where type is "video" (mp4 stream URL) or "image" (jpg link).
+Pipeline 3: Self-Hosted yt-dlp REST API (Backup Path)
+If the local VideoDL library fails, the app delegates to a self-hosted API backend running a python yt-dlp microservice.
+
+1. API Details
+GET URL: http://199.192.20.82:9191/api/info?url=<PINTEREST_URL>&flatten=True
+Headers: Standard browser User-Agent
+Method: GET
+2. Parsing rules
+The server parses yt-dlp output and returns it as a JSON payload. The client converts it into a local java object (DLDataParser) using GSON:
+
+kotlin
+
+val gsonObj = Gson().fromJson(responseString, DLDataParser::class.java)
+val directMp4Url = gsonObj.videos?.getOrNull(0)?.url
+val thumbnail = gsonObj.videos?.getOrNull(0)?.thumbnail
+Pipeline 4: Pure HTML Metadata Scraper (Zero-Library Alternative)
+If you want a lightweight solution without embedding heavy yt-dlp libraries or calling external servers, you can scrape Pinterest's HTML header directly.
+
+1. HTTP Scrape
+Request URL: Get the target Pinterest URL (e.g. https://www.pinterest.com/pin/12345/).
+Method: GET
+User-Agent: Mobile browser User-Agent (to ensure lightweight page delivery).
+2. Extracting streaming tags
+Pinterest embeds the direct media links in standard HTML meta tags and JSON-LD initial states inside the page header. You can extract these links using regex:
+
+Option A: Extract Open Graph Meta Tags (Fastest)
+Check the HTML source for the following tags:
+
+Video tag: <meta property="og:video" content="https://v1.pinimg.com/videos/mc/h264/...mp4">
+Image tag: <meta property="og:image" content="https://i.pinimg.com/originals/...jpg">
+kotlin
+
+fun parsePinterestHtmlDirectly(htmlSource: String): Map<String, String> {
+    val results = HashMap<String, String>()
+    
+    // Parse Video
+    val videoPattern = Pattern.compile("<meta\\s+property=\"og:video\"\\s+content=\"([^\"]+)\"")
+    val videoMatcher = videoPattern.matcher(htmlSource)
+    if (videoMatcher.find()) {
+        results["video_url"] = videoMatcher.group(1)
+    }
+    
+    // Parse Image/Thumbnail
+    val imagePattern = Pattern.compile("<meta\\s+property=\"og:image\"\\s+content=\"([^\"]+)\"")
+    val imageMatcher = imagePattern.matcher(htmlSource)
+    if (imageMatcher.find()) {
+        results["image_url"] = imageMatcher.group(1)
+    }
+    
+    return results
+}
+Option B: Parse initial-state JSON Block (Deep Metadata)
+Pinterest stores page metadata inside a script block in the body: <script id="initial-state" type="application/json">{...}</script>
+
+Extract the JSON string between <script id="initial-state" type="application/json"> and </script>.
+Parse this JSON block.
+Access: resourceDataCache -> [key] -> data -> videos -> video_list -> V_720P -> url (which contains the 720p HD MP4 video link).
