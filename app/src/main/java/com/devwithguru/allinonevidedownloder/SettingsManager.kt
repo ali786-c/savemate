@@ -22,6 +22,7 @@ class SettingsManager(context: Context) {
         private const val KEY_DOWNLOAD_WITHOUT_LEAVING = "download_without_leaving"
         private const val KEY_AUTO_DOWNLOAD = "auto_download"
         private const val KEY_DOWNLOAD_FORMAT = "download_format"
+        private const val KEY_COPYRIGHT_NOTICE_SHOWN = "copyright_notice_shown"
     }
 
     var themeMode: ThemeMode
@@ -60,6 +61,10 @@ class SettingsManager(context: Context) {
     var autoDownload: Boolean
         get() = prefs.getBoolean(KEY_AUTO_DOWNLOAD, true)
         set(value) = prefs.edit().putBoolean(KEY_AUTO_DOWNLOAD, value).apply()
+
+    var copyrightNoticeShown: Boolean
+        get() = prefs.getBoolean(KEY_COPYRIGHT_NOTICE_SHOWN, false)
+        set(value) = prefs.edit().putBoolean(KEY_COPYRIGHT_NOTICE_SHOWN, value).apply()
 
     var downloadFormat: String
         get() = prefs.getString(KEY_DOWNLOAD_FORMAT, "MP4 (Best)") ?: "MP4 (Best)"

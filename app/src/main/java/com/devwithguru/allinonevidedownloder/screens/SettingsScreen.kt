@@ -215,10 +215,19 @@ fun SettingsScreen() {
                 label = "About SaveMate",
                 value = "v$versionName",
                 onClick = {
-                    Toast.makeText(context, "SaveMate - Premium Video Downloader v$versionName", Toast.LENGTH_LONG).show()
+                    Toast.makeText(context, "SaveMate - Video Downloader v$versionName", Toast.LENGTH_LONG).show()
                 }
             )
         }
+
+        Spacer(modifier = Modifier.height(24.dp))
+
+        Text(
+            text = "Disclaimer: This app is not affiliated with, endorsed by, or sponsored by TikTok, Instagram, Facebook, Pinterest, or any other platform. All trademarks belong to their respective owners. Please download only content you own or have permission to save, and respect copyright laws.",
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            fontSize = 12.sp,
+            modifier = Modifier.padding(horizontal = 20.dp)
+        )
 
         Spacer(modifier = Modifier.height(32.dp))
     }

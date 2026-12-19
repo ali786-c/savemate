@@ -419,10 +419,10 @@ fun DownloadItemRow(
 
     val platformIcon = remember(item.thumbnailUrl) {
         when {
-            item.thumbnailUrl.contains("tiktok", ignoreCase = true) -> R.drawable.ic_tiktok
-            item.thumbnailUrl.contains("instagram", ignoreCase = true) || item.thumbnailUrl.contains("cdninstagram", ignoreCase = true) -> R.drawable.ic_instagram
-            item.thumbnailUrl.contains("facebook", ignoreCase = true) || item.thumbnailUrl.contains("fbcdn", ignoreCase = true) -> R.drawable.ic_facebook
-            item.thumbnailUrl.contains("pinterest", ignoreCase = true) || item.thumbnailUrl.contains("pinimg", ignoreCase = true) -> R.drawable.ic_pinterest
+            item.thumbnailUrl.contains("tiktok", ignoreCase = true) -> R.drawable.ic_platform_music
+            item.thumbnailUrl.contains("instagram", ignoreCase = true) || item.thumbnailUrl.contains("cdninstagram", ignoreCase = true) -> R.drawable.ic_platform_camera
+            item.thumbnailUrl.contains("facebook", ignoreCase = true) || item.thumbnailUrl.contains("fbcdn", ignoreCase = true) -> R.drawable.ic_platform_social
+            item.thumbnailUrl.contains("pinterest", ignoreCase = true) || item.thumbnailUrl.contains("pinimg", ignoreCase = true) -> R.drawable.ic_platform_pin
             else -> null
         }
     }
@@ -756,10 +756,10 @@ fun GridDownloadItemRow(
 
     val platformIcon = remember(item.thumbnailUrl) {
         when {
-            item.thumbnailUrl.contains("tiktok", ignoreCase = true) -> R.drawable.ic_tiktok
-            item.thumbnailUrl.contains("instagram", ignoreCase = true) || item.thumbnailUrl.contains("cdninstagram", ignoreCase = true) -> R.drawable.ic_instagram
-            item.thumbnailUrl.contains("facebook", ignoreCase = true) || item.thumbnailUrl.contains("fbcdn", ignoreCase = true) -> R.drawable.ic_facebook
-            item.thumbnailUrl.contains("pinterest", ignoreCase = true) || item.thumbnailUrl.contains("pinimg", ignoreCase = true) -> R.drawable.ic_pinterest
+            item.thumbnailUrl.contains("tiktok", ignoreCase = true) -> R.drawable.ic_platform_music
+            item.thumbnailUrl.contains("instagram", ignoreCase = true) || item.thumbnailUrl.contains("cdninstagram", ignoreCase = true) -> R.drawable.ic_platform_camera
+            item.thumbnailUrl.contains("facebook", ignoreCase = true) || item.thumbnailUrl.contains("fbcdn", ignoreCase = true) -> R.drawable.ic_platform_social
+            item.thumbnailUrl.contains("pinterest", ignoreCase = true) || item.thumbnailUrl.contains("pinimg", ignoreCase = true) -> R.drawable.ic_platform_pin
             else -> null
         }
     }

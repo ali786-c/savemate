@@ -114,11 +114,29 @@ fun HomeScreen(
         }
     }
 
+    var showCopyrightNotice by remember { mutableStateOf(!settingsManager.copyrightNoticeShown) }
+    if (showCopyrightNotice) {
+        AlertDialog(
+            onDismissRequest = {
+                settingsManager.copyrightNoticeShown = true
+                showCopyrightNotice = false
+            },
+            title = { Text("Copyright Notice") },
+            text = { Text("Please download only videos you own or have permission to save. This app is not affiliated with any social media platform, and all trademarks belong to their respective owners.") },
+            confirmButton = {
+                TextButton(onClick = {
+                    settingsManager.copyrightNoticeShown = true
+                    showCopyrightNotice = false
+                }) { Text("I Understand") }
+            }
+        )
+    }
+
     val platforms = listOf(
-        PlatformItem("Instagram", R.drawable.ic_instagram),
-        PlatformItem("Facebook", R.drawable.ic_facebook),
-        PlatformItem("TikTok", R.drawable.ic_tiktok),
-        PlatformItem("Pinterest", R.drawable.ic_pinterest)
+        PlatformItem("Instagram", R.drawable.ic_platform_camera),
+        PlatformItem("Facebook", R.drawable.ic_platform_social),
+        PlatformItem("TikTok", R.drawable.ic_platform_music),
+        PlatformItem("Pinterest", R.drawable.ic_platform_pin)
     )
 
     Column(

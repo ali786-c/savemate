@@ -49,9 +49,9 @@ fun VideoFoundSheet(
     val qualityOptions = remember(videoData) {
         val options = mutableListOf<VideoQualityOption>()
         if (videoData != null) {
-            if (videoData.hdPlayUrl.isNotBlank()) options.add(VideoQualityOption("HD", "HD (No Watermark)", videoData.hdSize, videoData.hdPlayUrl))
-            if (videoData.playUrl.isNotBlank() && videoData.playUrl != videoData.hdPlayUrl) options.add(VideoQualityOption("SD", "SD (No Watermark)", videoData.size, videoData.playUrl))
-            if (videoData.wmPlayUrl.isNotBlank()) options.add(VideoQualityOption("Watermarked", "Watermarked", videoData.wmSize, videoData.wmPlayUrl))
+            if (videoData.hdPlayUrl.isNotBlank()) options.add(VideoQualityOption("HD", "HD", videoData.hdSize, videoData.hdPlayUrl))
+            if (videoData.playUrl.isNotBlank() && videoData.playUrl != videoData.hdPlayUrl) options.add(VideoQualityOption("SD", "SD", videoData.size, videoData.playUrl))
+            if (videoData.wmPlayUrl.isNotBlank()) options.add(VideoQualityOption("Original", "Original", videoData.wmSize, videoData.wmPlayUrl))
             if (videoData.musicUrl.isNotBlank()) options.add(VideoQualityOption("Audio", "Audio (MP3)", 0L, videoData.musicUrl))
         }
         options

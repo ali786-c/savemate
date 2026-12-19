@@ -179,7 +179,7 @@ fun MenuDrawerContent(onClose: () -> Unit, onNavigate: (Screen) -> Unit = {}) {
                             putExtra(Intent.EXTRA_SUBJECT, "SaveMate App")
                             putExtra(
                                 Intent.EXTRA_TEXT,
-                                "Hey! Check out SaveMate - the premium, fast video downloader app to download HD videos from TikTok, Pinterest, Instagram and more! Download it here: https://play.google.com/store/apps/details?id=${context.packageName}"
+                                "Hey! Check out SaveMate, a fast video downloader app for saving public videos you own or have permission to download. Get it here: https://play.google.com/store/apps/details?id=${context.packageName}"
                             )
                         }
                         context.startActivity(Intent.createChooser(shareIntent, "Share SaveMate"))
