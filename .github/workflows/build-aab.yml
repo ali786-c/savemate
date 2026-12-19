@@ -1,0 +1,20 @@
+name: Build SaveMate AAB
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Build unsigned release bundle
+        run: ./gradlew :app:bundleRelease --console=plain
+      - uses: actions/upload-artifact@v4
+        with:
+          name: savemate-aab
+          path: app/build/outputs/bundle/release/*.aab
