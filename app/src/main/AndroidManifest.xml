@@ -46,6 +46,18 @@
             android:theme="@style/Theme.Allinonevidedownloder"
             android:windowSoftInputMode="adjustResize"
             android:launchMode="singleTask">
+        </activity>
+
+        <!-- Share target: shows only the download sheet over the other app,
+             without opening the full SaveMate app. -->
+        <activity
+            android:name=".ShareDownloadActivity"
+            android:exported="true"
+            android:label="@string/app_name"
+            android:theme="@style/Theme.SaveMate.ShareSheet"
+            android:excludeFromRecents="true"
+            android:launchMode="singleTop"
+            android:taskAffinity="">
             <intent-filter>
                 <action android:name="android.intent.action.SEND" />
                 <category android:name="android.intent.category.DEFAULT" />
